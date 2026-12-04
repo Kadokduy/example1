@@ -1,0 +1,532 @@
+/* รีเซ็ตค่าเริ่มต้นของเบราว์เซอร์ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* สำหรับเบราว์เซอร์ตระกูล Chrome, Safari, Opera, Edge (Chromium) */
+::-webkit-scrollbar {
+    width: 3px;  /* ความกว้างของ Scrollbar แนวตั้ง */
+    height: 3px; /* ความสูงของ Scrollbar แนวนอน */
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(212, 175, 55, 0.8); /* สีพื้นหลังรางเลื่อน (โปร่งใส) */
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(212, 175, 55, 0.1); /* สีของตัวเลื่อน (ใส่สีทองจางๆ เข้ากับธีมเว็บ) */
+    border-radius: 10px; /* ทำให้ขอบมนเป็นทรงแคปซูล */
+    transition: background 0.3s ease; /* ทำให้เวลาเปลี่ยนสีดูนุ่มนวล */
+}
+
+/* เมื่อเอาเมาส์ไปชี้ที่แถบเลื่อน ให้สีเข้มขึ้นเล็กน้อย */
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 175, 55, 0.8); /* เปลี่ยนสีให้ชัดขึ้น */
+    width: 6px; /* ขยายความกว้างตอนชี้ (สำหรับบางเบราว์เซอร์) */
+}
+
+html {
+    scroll-behavior: smooth; /* ทำให้เวลาคลิกลิงก์แล้วเลื่อนหน้าจอนุ่มๆ */
+}
+
+body {
+    background-color: #0b0b0b; /* พื้นหลังสีดำสนิทแบบหรูหรา */
+    color: #f5f5f5;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 300;
+}
+
+/* =========================================
+   1. Navbar สไตล์ Clive Christian
+   ========================================= */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    /* เริ่มต้นให้โปร่งใสไล่เงาดำบางๆ ด้านบนเพื่อให้ตัวหนังสือชัด */
+    background: rgb(0, 0, 0);
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+    border-bottom: 0px solid transparent;
+}
+
+/* เมื่อเอาเมาส์ชี้ หรือเลื่อนหน้าจอลงมา ให้เปลี่ยนเป็นพื้นหลังดำทึบ */
+.site-header:hover,
+.site-header.scrolled {
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.87), rgba(0, 0, 0, 0.01));
+    backdrop-filter: blur(0.5px);
+    border-bottom: transparent
+}
+
+/* แถบประกาศบนสุด */
+.announcement-bar {
+    background-color: #141414;
+    color: #d4af37;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    padding: 8px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ตั้งค่าให้แถบประกาศสามารถหดและจางหายได้อย่างนุ่มนวล */
+.announcement-bar {
+    max-height: 40px;
+    overflow: hidden;
+    transition: all 0.35s ease;
+}
+
+/* เมื่อเลื่อนหน้าจอลง (มีคลาส scrolled) ให้ซ่อนแถบประกาศ */
+.site-header.scrolled .announcement-bar {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+    border-bottom: none;
+}
+
+/* ชั้นบน: ใช้ Grid 3 ช่อง (ซ้าย-กลาง-ขวา) เพื่อล็อกโลโก้ให้อยู่กลางเป๊ะเสมอ */
+.header-top {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 22px;
+}
+
+.currency {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #f5f5f5;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+.icon-btn:hover {
+    color: #d4af37;
+}
+
+.cart-btn {
+    position: relative;
+}
+
+.cart-count {
+    font-size: 10px;
+    margin-left: 5px;
+    color: #d4af37;
+}
+
+/* โลโก้ตรงกลาง */
+.brand-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    gap: 2px;
+}
+
+.logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 7px;
+    color: #ffffff;
+    padding-left: 7px; /* ชดเชย letter-spacing ด้านขวาให้ดูกลางสายตาเป๊ะ */
+}
+
+.logo-sub {
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #d4af37;
+}
+
+/* ชั้นล่าง: แถบเมนูตรงกลาง */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding-top: 0;
+}
+
+.header-nav a {
+    position: relative;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease;
+}
+
+.header-nav a:hover {
+    color: #d4af37;
+}
+
+/* ลูกเล่นเส้นสีทองค่อยๆ ขยายออกจากตรงกลางเมื่อเอาเมาส์ชี้ */
+.header-nav a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background-color: #d4af37;
+    transition: all 0.35s ease;
+    transform: translateX(-50%);
+}
+
+.header-nav a:hover::after {
+    width: 100%;
+}
+
+/* 2. ตกแต่ง Hero Section เต็มจอ */
+.hero {
+    height: 100vh; /* สูงเต็มหน้าจอพอดี */
+    background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.75)), 
+                url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   2. Hero Slider Styles
+   ========================================= */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* เต็มจอพอดี */
+    overflow: hidden;
+    background-color: #0b0b0b;
+}
+
+/* ตั้งค่ากล่องสไลด์แต่ละรูป ซ้อนทับกันไว้ */
+.hero-slider .slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    opacity: 0; /* ซ่อนไว้ก่อน */
+    visibility: hidden;
+    transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
+}
+
+/* สไลด์ที่กำลังแสดงผล (มีคลาส active) */
+.hero-slider .slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ข้อความภายในสไลด์ */
+.hero-content {
+    max-width: 800px;
+    padding: 0 20px;
+    z-index: 2;
+    /* เอฟเฟกต์ให้ตัวหนังสือค่อยๆ ลอยขึ้นมาเวลาสไลด์เปลี่ยน */
+    transform: translateY(20px);
+    transition: transform 1s ease-in-out 0.2s;
+}
+
+.hero-slider .slide.active .hero-content {
+    transform: translateY(0);
+}
+
+.subtitle {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #d4af37;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 35px;
+    letter-spacing: 1px;
+}
+
+.btn-luxury {
+    display: inline-block;
+    padding: 15px 40px;
+    background: rgba(0, 0, 0, 0.35);       /* พื้นหลังสีดำแบบโปร่งใส */
+    backdrop-filter: blur(8px);            /* เอฟเฟกต์เบลอภาพด้านหลัง (กระจกฝ้า) */
+    -webkit-backdrop-filter: blur(8px);    /* รองรับเบราว์เซอร์ Safari บน Mac/iPhone */
+    border: 1px solid rgba(212, 175, 55, 0.5); /* กรอบสีทองแบบกึ่งโปร่งใส */
+    color: #d4af37;                        /* ตัวหนังสือสีทอง */
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 3px;
+    transition: all 0.4s ease;
+}
+
+/* เมื่อเอาเมาส์ไปชี้: ให้พื้นหลังสว่างขึ้นและตัวหนังสือเด่นชัดขึ้น */
+.btn-luxury:hover {
+    background: rgba(212, 175, 55, 0.85);  /* เปลี่ยนเป็นพื้นหลังสีทองกึ่งทึบ */
+    color: #0b0b0b;                        /* ตัวหนังสือเปลี่ยนเป็นสีดำ */
+    border-color: #d4af37;
+}
+
+/* ปุ่มกดซ้าย-ขวา */
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: #fff;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.slider-btn:hover {
+    background: #d4af37;
+    color: #0b0b0b;
+    border-color: #d4af37;
+}
+
+.slider-btn.prev {
+    left: 30px;
+}
+
+.slider-btn.next {
+    right: 30px;
+}
+
+/* จุดบอกตำแหน่ง (Dots) ด้านล่างสุด */
+.slider-dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background: #d4af37;
+    width: 25px;
+    border-radius: 5px;
+}
+
+/* 3. ตกแต่งส่วนแสดงสินค้า */
+.section-title p {
+    color: #999;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 70px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+}
+
+/* Hidden Section*/
+
+/* =========================================
+   3. ระบบซ่อน/แสดงหน้า & การ์ดสินค้า
+   ========================================= */
+.hidden {
+    display: none !important;
+}
+
+.showcase {
+    padding: 100px 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.section-title .desc {
+    color: #999;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 60px;
+}
+
+/* Grid 3 คอลัมน์สำหรับสินค้ายอดนิยม */
+.product-grid.three-cols {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.product-card {
+    text-align: center;
+    cursor: pointer;
+}
+
+.img-box {
+    position: relative;
+    overflow: hidden;
+    height: 420px;
+    margin-bottom: 20px;
+    background-color: #141414;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+.product-card:hover .img-box img {
+    transform: scale(1.06);
+}
+
+/* ป้ายกำกับเล็กๆ บนรูปสินค้า */
+.badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(11, 11, 11, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    color: #d4af37;
+    font-size: 9px;
+    letter-spacing: 2px;
+    padding: 5px 10px;
+    z-index: 2;
+}
+
+.product-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 2.5px;
+    color: #f5f5f5;
+    margin-bottom: 6px;
+}
+
+.product-card .notes {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.product-card .price {
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+}
+
+.center-action {
+    margin-top: 60px;
+}
+
+/* =========================================
+   4. หน้า Collection (แยกออกจากหน้าหลัก)
+   ========================================= */
+.collection-page {
+    padding-top: 140px; /* เว้นระยะด้านบนไม่ให้โดน Navbar บัง */
+    min-height: 100vh;
+    animation: fadeInPage 0.6s ease;
+}
+
+@keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.collection-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.collection-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 400;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.collection-header .desc {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #d4af37;
+    font-size: 11px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-bottom: 25px;
+    transition: opacity 0.3s ease;
+}
+
+.back-btn:hover {
+    opacity: 0.7;
+}

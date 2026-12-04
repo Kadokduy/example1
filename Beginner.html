@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Brand Concept</title>
+    <!-- ดึงฟอนต์หรูแนว Serif (Cormorant Garamond) และฟอนต์อ่านง่าย (Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+    <!-- แถบเมนูสไตล์ Clive Christian -->
+    <header class="site-header" id="navbar">
+        <!-- แถบประกาศด้านบนสุด -->
+        <div class="announcement-bar">
+            COMPLIMENTARY DELIVERY & LUXURY SAMPLES WITH EVERY ORDER
+        </div>
+
+        <!-- ชั้นที่ 1: ไอคอนซ้าย - โลโก้ตรงกลาง - ไอคอนขวา -->
+        <div class="header-top">
+            <!-- ฝั่งซ้าย: ค้นหา & สกุลเงิน -->
+            <div class="header-left">
+        <!--เมนูหลักเรียงด้านซ้าย -->
+        <nav class="header-nav">
+            <a href="#motto">OUR MOTTO</a>
+            <a href="#" onclick="switchView('collection'); return false;">COLLECTIONS</a>
+            <a href="#heritage">HERITAGE</a>
+            <a href="#boutiques">BOUTIQUES</a>
+        </nav>
+            </div>
+
+            <!-- ตรงกลาง: โลโก้แบรนด์ -->
+            <a href="#" class="brand-logo" onclick="switchView('home'); return false;">
+                <!-- ไอคอนมงกุฎแบบมินิมอล -->
+                <svg class="crown-icon" width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="#d4af37" stroke-width="1.2">
+                    <path d="M2 14L4 5L9 9L12 2L15 9L20 5L22 14H2Z"/>
+                </svg>
+                <span class="logo-main">AURELIA</span>
+                <span class="logo-sub">PERFUME • EST. 1872</span>
+            </a>
+
+            <!-- ฝั่งขวา: บัญชีผู้ใช้ & ตะกร้าสินค้า -->
+            <div class="header-right">
+                <button class="icon-btn" aria-label="Search">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="icon-btn cart-btn" aria-label="Bag">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count">0</span>
+                </button>
+                <span class="currency">THB ฿</span>
+                <button class="icon-btn" aria-label="Account">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+<!-- =========================================
+         ส่วนที่ 1: หน้าหลัก (แสดง Hero + สินค้ายอดนิยม)
+         ========================================= -->
+    <main id="home-view">
+        <!-- Hero Slider -->
+        <section class="hero-slider">
+            <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=1920&q=80');">
+                <div class="hero-content">
+                    <p class="subtitle">THE ART OF PERFUMERY</p>
+                    <h1>Timeless Elegance<br>in Every Drop</h1>
+                    <a href="#popular" class="btn-luxury">DISCOVER MORE</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1920&q=80');">
+                <div class="hero-content">
+                    <p class="subtitle">ROYAL COLLECTION</p>
+                    <h1>Crafted for<br>the Connoisseur</h1>
+                    <a href="#popular" class="btn-luxury">EXPLORE NOW</a>
+                </div>
+            </div>
+            <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=1920&q=80');">
+                <div class="hero-content">
+                    <p class="subtitle">SIGNATURE SCENTS</p>
+                    <h1>A Legacy of<br>Pure Luxury</h1>
+                    <button class="btn-luxury" onclick="switchView('collection')">VIEW ALL COLLECTIONS</button>
+                </div>
+            </div>
+
+            <button class="slider-btn prev" aria-label="Previous Slide">&#10094;</button>
+            <button class="slider-btn next" aria-label="Next Slide">&#10095;</button>
+            <div class="slider-dots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+            </div>
+        </section>
+
+        <!-- สินค้ายอดนิยม (แสดงในหน้าหลัก) -->
+        <section id="popular" class="showcase">
+            <div class="section-title">
+                <p class="subtitle">MOST COVETED</p>
+                <h2>ICONIC BEST SELLERS</h2>
+                <p class="desc">Our most celebrated creations, adored by connoisseurs worldwide.</p>
+            </div>
+
+            <div class="product-grid three-cols">
+                <div class="product-card">
+                    <div class="img-box">
+                        <span class="badge">BEST SELLER</span>
+                        <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=80" alt="No. 1 Imperial">
+                    </div>
+                    <h3>NO. 1 IMPERIAL</h3>
+                    <p class="notes">Woody & Spicy • 50ml</p>
+                    <p class="price">฿28,500</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-box">
+                        <span class="badge">ICONIC</span>
+                        <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80" alt="1872 Feminine">
+                    </div>
+                    <h3>1872 MANDARIN</h3>
+                    <p class="notes">Citrus & Floral • 50ml</p>
+                    <p class="price">฿16,900</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=800&q=80" alt="X Masculine">
+                    </div>
+                    <h3>X ORIGINAL</h3>
+                    <p class="notes">Exotic Amber & Cardamom • 50ml</p>
+                    <p class="price">฿17,500</p>
+                </div>
+            </div>
+
+            <div class="center-action">
+                <button class="btn-luxury" onclick="switchView('collection')">VIEW ALL COLLECTIONS</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         ส่วนที่ 2: หน้า Collection (ซ่อนไว้ตอนแรก แสดงเมื่อคลิกเมนู)
+         ========================================= -->
+    <section id="collection-view" class="collection-page hidden">
+        <div class="collection-header">            
+            <p class="subtitle">COMPLETE ARCHIVE</p>
+            <h1>THE COLLECTIONS</h1>
+            <p class="desc">Explore our distinct olfactory families, crafted with rare and precious ingredients.</p>
+        </div>
+
+        <div class="showcase">
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1615634260167-c8cdede054de?auto=format&fit=crop&w=800&q=80" alt="Original Collection">
+                    </div>
+                    <h3>ORIGINAL COLLECTION</h3>
+                    <p class="notes">1872 • X • No. 1</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=80" alt="Private Collection">
+                    </div>
+                    <h3>PRIVATE COLLECTION</h3>
+                    <p class="notes">C • V • L • E • I</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=800&q=80" alt="Crown Collection">
+                    </div>
+                    <h3>CROWN COLLECTION</h3>
+                    <p class="notes">Matsukita • Crab Apple Blossom • Town & Country</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="img-box">
+                        <img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=800&q=80" alt="Noble Collection">
+                    </div>
+                    <h3>NOBLE COLLECTION</h3>
+                    <p class="notes">Rococo • Queen Anne • Art Deco</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<script>
+        // --- 1. ควบคุม Navbar ตอนเลื่อนหน้าจอ ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- 2. ควบคุม Hero Slider (Auto Slide & Buttons) ---
+        const slides = document.querySelectorAll('.hero-slider .slide');
+        const dots = document.querySelectorAll('.slider-dots .dot');
+        const prevBtn = document.querySelector('.slider-btn.prev');
+        const nextBtn = document.querySelector('.slider-btn.next');
+        let currentSlide = 0;
+        let slideInterval;
+
+        function showSlide(index) {
+            // วนลูปปิดการแสดงผลสไลด์และจุดทั้งหมด
+            slides.forEach(slide => slide.classList.remove('active'));
+            dots.forEach(dot => dot.classList.remove('active'));
+
+            // จัดการกรณี index เกินขอบเขต
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            // เปิดใช้งานสไลด์และจุดปัจจุบัน
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // ตั้งเวลาสลับภาพอัตโนมัติทุกๆ 5 วินาที
+        function startAutoSlide() {
+            slideInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(slideInterval);
+            startAutoSlide();
+        }
+
+        // ผูก Event ให้ปุ่มกด
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoSlide();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoSlide();
+        });
+
+        // ผูก Event ให้จุด Dots กดเปลี่ยนสไลด์ได้
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                showSlide(index);
+                resetAutoSlide();
+            });
+        });
+
+        // เริ่มต้นระบบ Auto Slide
+        startAutoSlide();
+
+
+        // --- 3. ควบคุมการสลับหน้าระหว่าง Home และ Collection ---
+        function switchView(viewName) {
+            const homeView = document.getElementById('home-view');
+            const collectionView = document.getElementById('collection-view');
+
+            if (viewName === 'collection') {
+                homeView.classList.add('hidden');
+                collectionView.classList.remove('hidden');
+            } else {
+                collectionView.classList.add('hidden');
+                homeView.classList.remove('hidden');
+            }
+
+            // เลื่อนหน้าจอกลับขึ้นไปบนสุดทุกครั้งที่เปลี่ยนหน้า
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
